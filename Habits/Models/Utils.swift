@@ -15,15 +15,11 @@ extension Date {
     }
 
     var weekdayName: String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "EEE"
-        return dateFormatter.string(from: self)
+        self.formatted(.dateTime.weekday(.abbreviated))
     }
 
     var monthName: String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "LLL"
-        return dateFormatter.string(from: self)
+        self.formatted(.dateTime.month(.abbreviated))
     }
 
     var startOfQuarter: Date {
@@ -47,7 +43,7 @@ extension Date {
         let today = Date()
         var entries: [Date] = []
         for index in 0...count - 1 {
-            let date = component == .quarter 
+            let date = component == .quarter
                 ? Calendar.current.date(byAdding: .month, value: -index*3, to: today)!.startOfQuarter // workaround for unimplemented quarter component
                 : Calendar.current.date(byAdding: component, value: -index, to: today)!
             entries.append(date)

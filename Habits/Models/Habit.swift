@@ -6,34 +6,34 @@ struct Habit: Identifiable, Codable {
     var name: String = ""
     var color: CodableColor = CodableColor(color: .black)
     var entries: [Date : Entry] = [:]
-    
+
     init(id: UUID = UUID()) {
         self.id = id
     }
-    
+
     init(id: UUID = UUID(), name: String, color: CodableColor) {
         self.id = id
         self.name = name
         self.color = color
     }
-    
+
     mutating func update(from habit: Habit) {
         name = habit.name
         color = habit.color
     }
-    
+
     mutating func addEntry(date: Date) {
         entries.updateValue(Entry(date: date.withoutTime, value: 1), forKey: date.withoutTime)
     }
-    
+
     mutating func deleteEntry(date: Date) {
         entries.removeValue(forKey: date.withoutTime)
     }
-    
+
     func checkEntry(date: Date) -> Bool {
-        return entries.keys.contains(date.withoutTime)
+        entries[date.withoutTime] != nil
     }
-    
+
     func entryCount(_ component: Calendar.Component?) -> Int {
         if component == nil {
             return entries.count

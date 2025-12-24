@@ -5,7 +5,7 @@ struct HabitSummaryView: View {
     private static let negativeIcon = "multiply"
 
     @Binding var habit: Habit
-    
+
     var body: some View {
         GeometryReader { geometry in
             VStack {
@@ -15,15 +15,17 @@ struct HabitSummaryView: View {
                         .frame(width: 0.6 * geometry.size.width, alignment: .leading)
 
                     ForEach(Date.past(4, .day), id: \.self) { date in
-                        Image(systemName: getIconOrDefault(date))
-                            .frame(width: 0.1 * geometry.size.width)
-                            .onTapGesture {
-                                if habit.checkEntry(date: date) {
-                                    habit.deleteEntry(date: date)
-                                    return
-                                }
+                        Button {
+                            if habit.checkEntry(date: date) {
+                                habit.deleteEntry(date: date)
+                            } else {
                                 habit.addEntry(date: date)
                             }
+                        } label: {
+                            Image(systemName: icon(for: date))
+                                .frame(width: 0.1 * geometry.size.width)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 Spacer()
@@ -33,17 +35,13 @@ struct HabitSummaryView: View {
         .font(.body)
     }
 
-    func getIconOrDefault(_ date: Date) -> String { // rename
-        if habit.checkEntry(date: date) {
-            return HabitSummaryView.positiveIcon
-        }
-        return HabitSummaryView.negativeIcon
+    private func icon(for date: Date) -> String {
+        habit.checkEntry(date: date) ? Self.positiveIcon : Self.negativeIcon
     }
 }
 
-struct HabitSummaryView_Previews: PreviewProvider {
-    static var previews: some View {
-        HabitSummaryView(habit: .constant(Habit.sampleData[0]))
-            .previewLayout(.fixed(width: 400, height: 60))
-    }
+#Preview {
+    HabitSummaryView(habit: .constant(Habit.sampleData[0]))
+        .previewLayout(.fixed(width: 400, height: 60))
 }
+

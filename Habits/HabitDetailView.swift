@@ -3,9 +3,9 @@ import SwiftUI
 struct HabitDetailView: View {
     @State private var updateHabit: Habit = Habit()
     @State private var isPresentingEditView = false
-    
+
     @Binding var habit: Habit
-    
+
     var body: some View {
         List {
             Section(header: Text("Overview")) {
@@ -63,7 +63,7 @@ struct HabitDetailView: View {
             }
         }
         .sheet(isPresented: $isPresentingEditView) {
-            NavigationView {
+            NavigationStack {
                 HabitEditView(habit: $updateHabit)
                     .navigationTitle(habit.name)
                     .toolbar {
@@ -84,10 +84,8 @@ struct HabitDetailView: View {
     }
 }
 
-struct HabitDetailView_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationView {
-            HabitDetailView(habit: .constant(Habit.sampleData[0]))
-        }
+#Preview {
+    NavigationStack {
+        HabitDetailView(habit: .constant(Habit.sampleData[0]))
     }
 }

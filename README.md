@@ -11,3 +11,18 @@ Loop Habit Tracker iOS, a mobile app for creating and maintaining long-term posi
 
 Apache License 2.0
 
+
+
+### TODO:
+- implement score
+    - calculate score in realtime
+- populate score chart
+
+- import !
+- first start suggest add habit or import
+
+- change chart period day/week/month/quater/year
+- calendar chart
+- streaks
+
+- habits with number per week

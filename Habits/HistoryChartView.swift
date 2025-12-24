@@ -35,8 +35,6 @@ struct HistoryChartView: View {
     }
 }
 
-struct ChartView_Previews: PreviewProvider {
-    static var previews: some View {
-        HistoryChartView(habit: Habit.sampleData[0])
-    }
+#Preview {
+    HistoryChartView(habit: Habit.sampleData[0])
 }

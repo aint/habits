@@ -21,8 +21,6 @@ struct HabitEditView: View {
     }
 }
 
-struct HabitEditView_Previews: PreviewProvider {
-    static var previews: some View {
-        HabitEditView(habit: .constant(Habit.sampleData[0]))
-    }
+#Preview {
+    HabitEditView(habit: .constant(Habit.sampleData[0]))
 }

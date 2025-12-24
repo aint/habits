@@ -19,6 +19,9 @@ final class HabitsTests: XCTestCase {
     }
 
     func testExample() throws {
+        let x = Date.past(2, Calendar.Component.quarter)
+        print("helo world", x)
+//        print(Date.past(3, Calendar.Component.quarter))
         // This is an example of a functional test case.
         // Use XCTAssert and related functions to verify your tests produce the correct results.
         // Any test you write for XCTest can be annotated as throws and async.

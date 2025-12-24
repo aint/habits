@@ -9,17 +9,17 @@ import SwiftUI
 
 @main
 struct HabitsApp: App {
-    @StateObject private var store = HabitStore()
-    
+    @State private var store = HabitStore()
+
     var body: some Scene {
         WindowGroup {
-            NavigationView {
+            NavigationStack {
                 HabitsView(habits: $store.habits) {
                     Task {
                         do {
                             try await HabitStore.save(habits: store.habits)
                         } catch {
-                            fatalError("Error saving habits.")
+                            print("Error saving habits: \(error.localizedDescription)")
                         }
                     }
                 }
@@ -28,7 +28,9 @@ struct HabitsApp: App {
                 do {
                     store.habits = try await HabitStore.load()
                 } catch {
-                    fatalError("Error loading habits.")
+                    print("Error loading habits: \(error.localizedDescription)")
+                    // Initialize with empty array if loading fails
+                    store.habits = []
                 }
             }
         }

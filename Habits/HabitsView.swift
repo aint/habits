@@ -15,19 +15,23 @@ struct HabitsView: View {
                     .font(.title)
                     .padding(.leading)
                 Spacer()
-                Button(action: {
+                Button {
                     isPresentingNewHabitView = true
-                }) {
-                    Image(systemName: "plus").imageScale(.large)
+                } label: {
+                    Image(systemName: "plus")
+                        .imageScale(.large)
                 }
                 .padding(.trailing)
             }
             List {
+                // extract this to separate view
                 GeometryReader { geometry in
                     HStack(spacing: 0) {
                         Text("Name")
                             .frame(width: 0.6 * geometry.size.width, alignment: .leading)
                             .font(.subheadline)
+
+                        // pass dates?
                         let dates = Date.past(4, .day)
                         ForEach(dates.indices, id: \.self) { i in
                             if i != 0 {
@@ -41,17 +45,20 @@ struct HabitsView: View {
                     }
                     .foregroundColor(.gray)
                 }
-                
+
                 ForEach($habits) { $habit in
-                    HabitSummaryView(habit: $habit)
-                        .background(NavigationLink("", destination: HabitDetailView(habit: $habit)).opacity(0.0))
+                    NavigationLink {
+                        HabitDetailView(habit: $habit)
+                    } label: {
+                        HabitSummaryView(habit: $habit)
+                    }
                 }
                 .onMove(perform: move)
             }
-            .listStyle(PlainListStyle())
+            .listStyle(.plain)
         }
         .sheet(isPresented: $isPresentingNewHabitView) {
-            NavigationView {
+            NavigationStack {
                 HabitEditView(habit: $newHabit)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
@@ -70,8 +77,10 @@ struct HabitsView: View {
                     }
             }
         }
-        .onChange(of: scenePhase) { phase in
-            if phase == .inactive { saveAction() }
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if newPhase == .inactive {
+                saveAction()
+            }
         }
     }
 
@@ -80,11 +89,9 @@ struct HabitsView: View {
     }
 }
 
-struct HabitsView_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationView {
-            HabitsView(habits: .constant(Habit.sampleData), saveAction: {})
-        }
+#Preview {
+    NavigationStack {
+        HabitsView(habits: .constant(Habit.sampleData), saveAction: {})
     }
 }
 

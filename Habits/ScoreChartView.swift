@@ -38,8 +38,6 @@ struct ScoreChartView: View {
     }
 }
 
-struct ScoreChartView_Previews: PreviewProvider {
-    static var previews: some View {
-        ScoreChartView(habit: Habit.sampleData[0])
-    }
+#Preview {
+    ScoreChartView(habit: Habit.sampleData[0])
 }
